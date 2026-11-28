@@ -1,0 +1,20 @@
+{
+  "name": "Draft",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "authentication": "none"
+      }
+    },
+    {
+      "name": "LLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "retryOnFail": false,
+      "parameters": {
+        "api_key": "sk-proj-1234567890abcdefghijklmnop"
+      }
+    }
+  ]
+}

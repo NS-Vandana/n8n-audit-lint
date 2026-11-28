@@ -1,0 +1,25 @@
+{
+  "name": "Prod",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "authentication": "headerAuth"
+      }
+    },
+    {
+      "name": "LLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "retryOnFail": true,
+      "parameters": {
+        "api_key": "={{ $env.OPENAI_API_KEY }}"
+      }
+    },
+    {
+      "name": "Err",
+      "type": "n8n-nodes-base.errorTrigger",
+      "parameters": {}
+    }
+  ]
+}
